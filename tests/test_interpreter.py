@@ -136,3 +136,52 @@ def test_sub_mem_preserves_other_memory() -> None:
     assert vm.memory[500] == 30
     assert vm.memory[999] == 123
     assert vm.stack == [70]
+
+TASK_CASES = [
+    (
+        "task_vector.asm",
+        [500, 400, 300, 200, 100, 50],
+        [337, 237, 137, 37, -63, -113],
+    ),
+    (
+        "task_example1.asm",
+        [1000, 900, 800, 700, 600, 500],
+        [837, 737, 637, 537, 437, 337],
+    ),
+    (
+        "task_example2.asm",
+        [1, 0, 1, 0, 1, 0],
+        [-162, -163, -162, -163, -162, -163],
+    ),
+    (
+        "task_example3.asm",
+        [10, 20, 30, 40, 50, 60],
+        [-15, -5, 5, 15, 25, 35],
+    ),
+]
+
+
+@pytest.mark.parametrize(
+    ("filename", "source", "expected"),
+    TASK_CASES,
+)
+def test_task_examples(
+    filename: str, source: list[int], expected: list[int]
+) -> None:
+    """Тестовая задача: поэлементное вычитание на трёх примерах."""
+    program = assemble(parse_file(EXAMPLES / filename))
+    vm = VirtualMachine()
+    vm.load_program(program)
+    vm.run()
+    assert [vm.memory[a] for a in range(100, 106)] == source
+    assert [vm.memory[a] for a in range(300, 306)] == expected
+
+
+def test_task_vector_length() -> None:
+    """Основной пример: вектор длины 6 и вычитаемое 163."""
+    program = assemble(parse_file(EXAMPLES / "task_vector.asm"))
+    vm = VirtualMachine()
+    vm.load_program(program)
+    vm.run()
+    assert vm.memory[200] == 163
+    assert len([vm.memory[a] for a in range(300, 306)]) == 6
