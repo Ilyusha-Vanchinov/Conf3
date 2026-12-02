@@ -14,7 +14,6 @@ SPEC_PATH = (
     / "spec_tests.asm"
 )
 
-# Константы для тестов вместо магических чисел
 LOAD_CONST_VAL = 463
 LOAD_MEM_VAL = 1002
 STORE_MEM_VAL = 122
@@ -25,7 +24,9 @@ LOAD_MEM_BYTES = b"\x99\xFA\x00\x00"
 STORE_MEM_BYTES = b"\xB1\x1E\x00\x00"
 SUB_MEM_BYTES = b"\x5E\xF8\x00\x00"
 
-OUT_OF_RANGE_VAL = 8192  # Значение, выходящее за 13 бит
+"""Значение, выходящее за 13 бит."""
+OUT_OF_RANGE_VAL = 8192
+
 HEX_OPERAND_VAL = 1002
 
 
@@ -44,7 +45,6 @@ def test_a_b_fields() -> None:
     """Свойства a_field и b_field."""
     instr = Instruction(Opcode.LOAD_CONST, LOAD_CONST_VAL)
 
-    # Используем Opcode.LOAD_CONST вместо 41
     assert instr.a_field == Opcode.LOAD_CONST
     assert instr.b_field == LOAD_CONST_VAL
 

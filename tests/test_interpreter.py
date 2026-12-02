@@ -12,7 +12,6 @@ from src.isa import Instruction, Opcode
 
 EXAMPLES = Path(__file__).resolve().parent.parent / "examples"
 
-# Константы для тестов
 SRC_START = 100
 SRC_END = 106
 DST_START = 200
@@ -94,7 +93,6 @@ def test_load_const_and_store() -> None:
     vm.load_program(program)
     vm.run()
 
-    # Проверяем первый элемент скопированного массива
     first_elem_addr = 200
     expected_first_elem = 10
     assert vm.memory[first_elem_addr] == expected_first_elem
