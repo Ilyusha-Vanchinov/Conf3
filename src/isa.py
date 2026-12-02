@@ -17,7 +17,7 @@ INSTRUCTION_SIZE = 4
 OPCODE_BITS = 6
 OPCODE_MASK = (1 << OPCODE_BITS) - 1
 
-# Ширины поля B (в битах) для каждой команды.
+
 _OPERAND_BITS = {
     Opcode.LOAD_CONST: 13,
     Opcode.LOAD_MEM: 25,
@@ -25,7 +25,7 @@ _OPERAND_BITS = {
     Opcode.SUB_MEM: 25,
 }
 
-# Допустимые диапазоны операнда B по каждой команде.
+
 OPERAND_LIMITS = {
     opcode: (0, (1 << bits) - 1)
     for opcode, bits in _OPERAND_BITS.items()
