@@ -52,6 +52,10 @@ class VirtualMachine:
             addr = self.stack.pop()
             value = self.stack.pop()
             self.memory[addr + instr.operand] = value
+        elif instr.opcode == Opcode.SUB_MEM:
+            first = self.stack.pop()
+            second = self.memory[instr.operand]
+            self.stack.append(first - second)
         else:
             msg = f"opcode {instr.opcode!r} not implemented"
             raise NotImplementedError(msg)
